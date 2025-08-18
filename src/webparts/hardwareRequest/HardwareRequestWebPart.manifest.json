@@ -1,0 +1,32 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "8d73dc61-6330-4a46-b843-403a33a5b252",
+  "alias": "HardwareRequestWebPart",
+  "componentType": "WebPart",
+ 
+  "version": "*",
+  "manifestVersion": 2,
+
+ 
+  "requiresCustomScript": false,
+  "supportedHosts": ["SharePointWebPart", "TeamsPersonalApp", "TeamsTab", "SharePointFullPage"],
+  "supportsThemeVariants": true,
+
+  "preconfiguredEntries": [{
+    "groupId": "5c03119e-3074-46fd-976b-c60198311f70", 
+    "group": { "default": "Advanced" },
+    "title": { "default": "hardwareRequest" },
+    "description": { "default": "hardwareRequest description" },
+    "officeFabricIconFontName": "Page",
+    "properties": {
+      "Apilink":"https://mcitstgapim.mcit.gov.qa/ivantitest/new",
+      "subscriptionId":"C411CAC19FBD438088C1EBD80FA3CE4A",
+      "OcpApimKey":"ba47658772b3473cbd9eb045e856e9fc",
+      "Subject":"HardWare Service Testing",
+      "isredirect":true,
+       "attachmentApilink":"https://mcitstgapim.mcit.gov.qa/ivantitestattachment/newattachment",
+      "UserRecIdApilink":"https://mcitstgapim.mcit.gov.qa/ITSM/employeeByEmail",
+       "Category":"Hardware"
+    }
+  }]
+}
