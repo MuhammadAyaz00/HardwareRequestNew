@@ -88,18 +88,20 @@ button.ms-Button.ms-Button--default.cancel-formbtn.root-147 {
   border: 1px solid grey !important; /* Default */
   box-shadow: none !important;
 }
-
+.ms-TextField-fieldGroup{
+    border:none;
+}
 /* Error case */
-.error-field .ms-TextField-fieldGroup {
+/* .error-field .ms-TextField-fieldGroup {
   border: 1px solid red !important;
   box-shadow: none !important;
-}
+} */
 
 /* Focus case */
-.ms-TextField-fieldGroup:focus-within {
+/* .ms-TextField-fieldGroup:focus-within {
   border: 1px solid red !important;
   box-shadow: none !important;
-}
+} */
 
 /* Remove maroon focus ring */
 .ms-TextField-fieldGroup:focus-within {
@@ -761,9 +763,9 @@ height: 2580px;
   border: 1px solid red;
   border-radius: 6px !important;
 }
-.people-picker-wrapper.error-border i {
+/* .people-picker-wrapper.error-border i {
     display:none !important;
-}
+} */
 .people-picker-wrapper.error-border span {
      color: #555 !important;
       font-size: 12px;
@@ -805,4 +807,7 @@ height: 2580px;
 }
 .has-error div:nth-child(2) {
   border: 1px solid red !important;
+}
+.ms-BasePicker-text::after {
+    border:none !important;
 }

@@ -1,8 +1,13 @@
 #workbenchPageContent,
-.CanvasComponent.LCS .ControlZone--control .CanvasZone .CanvasZone-SectionContainer .CanvasSection .CanvasControl {
-  width: 100vw !important; 
+.CanvasComponent.LCS
+  .ControlZone--control
+  .CanvasZone
+  .CanvasZone-SectionContainer
+  .CanvasSection
+  .CanvasControl {
+  width: 100vw !important;
   max-width: 100% !important;
-  min-width: 90vw !important; 
+  min-width: 90vw !important;
   background-color: white;
   margin-left: 0px !important;
   margin-right: 0px !important;
@@ -18,7 +23,7 @@
 }
 .testelement {
   height: 1250px;
- }
+}
 .maincontainer {
   display: block;
   /*width: 80vw;*/
@@ -43,11 +48,10 @@
   height: 1400px;
 }
 .canvasar {
-height: 1280px;
+  height: 1280px;
 }
 
-
-.attachment-container-empty{
+.attachment-container-empty {
   border: 2px dashed #ff3030;
   border-radius: 8px;
   padding: 16px;
@@ -81,37 +85,34 @@ button.ms-Button.ms-Button--default.cancel-formbtn.root-147 {
   border-radius: 40px;
 }
 
-
-
 /* Prevent maroon border */
 .fieldGroup {
   border: 1px solid grey !important; /* Default */
   box-shadow: none !important;
 }
-
+.ms-TextField-fieldGroup {
+  border: none;
+}
 /* Error case */
-.error-field .ms-TextField-fieldGroup {
+/* .error-field .ms-TextField-fieldGroup {
   border: 1px solid red !important;
   box-shadow: none !important;
-}
+} */
 
 /* Focus case */
-.ms-TextField-fieldGroup:focus-within {
+/* .ms-TextField-fieldGroup:focus-within {
   border: 1px solid red !important;
   box-shadow: none !important;
-}
+} */
 
 /* Remove maroon focus ring */
 .ms-TextField-fieldGroup:focus-within {
   box-shadow: none !important;
 }
 
-
 .ms-TextField-field[readonly] {
   background-color: rgba(237, 237, 237, 0.75) !important;
 }
-
-
 
 .form-text label {
   color: #555;
@@ -121,9 +122,9 @@ button.ms-Button.ms-Button--default.cancel-formbtn.root-147 {
   margin-top: 26px !important;
 }
 
-.form-text-oneline{
+.form-text-oneline {
   display: "flex";
-  align-items: "center" 
+  align-items: "center";
 }
 
 .form-text span {
@@ -134,7 +135,6 @@ button.ms-Button.ms-Button--default.cancel-formbtn.root-147 {
   font-size: 15px; */
 }
 
-
 .text-area span {
   /*display: block !important;*/
   display: none !important;
@@ -142,8 +142,6 @@ button.ms-Button.ms-Button--default.cancel-formbtn.root-147 {
   color: gray !important;
   font-size: 15px;
 }
-
-
 
 .SpanText {
   margin-top: 12% !important;
@@ -154,10 +152,8 @@ button.ms-Button.ms-Button--default.cancel-formbtn.root-147 {
   font-size: 15px;
 }
 .error-field {
-
   border-radius: 2px;
 }
-
 
 .dropdownfield.error-field .ms-Dropdown-title {
   border-color: red !important;
@@ -170,10 +166,9 @@ button.ms-Button.ms-Button--default.cancel-formbtn.root-147 {
 .form-text.error-field input {
   border-color: red !important;
 }
-.ms-TextField-field.error-field input{
+.ms-TextField-field.error-field input {
   border-color: red !important;
 }
-
 
 .ms-TextField-field {
   box-shadow: none;
@@ -192,25 +187,18 @@ button.ms-Button.ms-Button--default.cancel-formbtn.root-147 {
   min-height: 60px;
 }
 
-
-
-
-
-
 .form-text input {
   width: 100% !important;
   border-radius: 6px !important;
   border: 1px solid #ccc !important;
   outline: none !important;
   font-size: 15px !important;
-  color: #555/* hsl(0, 0%, 20%) */!important;
+  color: #555 /* hsl(0, 0%, 20%) */ !important;
   height: 60px !important;
   background-color: transparent !important;
   margin-bottom: 20px !important;
   padding: 10px;
 }
-
-
 
 .text-area input {
   width: 100% !important;
@@ -218,7 +206,7 @@ button.ms-Button.ms-Button--default.cancel-formbtn.root-147 {
   border: 1px solid #ccc !important;
   outline: none !important;
   font-size: 15px !important;
-  color: #555/* hsl(0, 0%, 20%) */!important;
+  color: #555 /* hsl(0, 0%, 20%) */ !important;
   height: 55px !important;
   background-color: transparent !important;
   margin-bottom: 20px !important;
@@ -229,9 +217,7 @@ button.ms-Button.ms-Button--default.cancel-formbtn.root-147 {
   border-color: transparent !important;
   height: 62px !important;
   border-radius: 5px;
- 
 }
-
 
 .ms-Dropdown-container {
   position: relative;
@@ -243,16 +229,13 @@ button.ms-Button.ms-Button--default.cancel-formbtn.root-147 {
   z-index: 1100;
 }
 
-
-
-
 .textContainer input[disabled] {
   background-color: rgba(150, 150, 150, 0.1) !important;
 }
 .header-top {
   width: 100%;
   background-color: #f0f0f0;
-  border: 1px solid #D4D3D3;
+  border: 1px solid #d4d3d3;
   border-bottom: 0px;
   display: flex;
   align-items: center;
@@ -295,18 +278,18 @@ button.ms-Button.ms-Button--default.cancel-formbtn.root-147 {
   color: #888888;
 }
 
-.person-name{
+.person-name {
   font-size: 20px;
   font-weight: bold;
 }
 
 .submit-formbtn {
   border-radius: 40px;
-  color:white;
+  color: white;
   background-color: #920a38;
   height: 60px;
   text-align: center;
-  justify-content: center; 
+  justify-content: center;
   margin-top: 25px;
   border-color: transparent;
   padding: 15px 30px;
@@ -316,11 +299,11 @@ button.ms-Button.ms-Button--default.cancel-formbtn.root-147 {
 
 .cancel-formbtn {
   border-radius: 40px;
-  color:#920a38;
+  color: #920a38;
   height: 60px;
   background-color: white;
   text-align: center;
-  justify-content: center; 
+  justify-content: center;
   margin-top: 25px;
   border-color: #920a38;
   padding: 15px 30px;
@@ -328,23 +311,20 @@ button.ms-Button.ms-Button--default.cancel-formbtn.root-147 {
   transition: background-color 0.3s;
 }
 
-
 .dropdownfield span {
-    align-items: center;
-    background-color: transparent !important;
-    border-color: #ccc;
-    border-radius: 6px !important;
-    color: #555 !important;
-    display: flex;
-    font-size: 15px !important;
-    height: 59px !important;
-    margin-top: 4px !important;
-    width: 100% !important;
-    z-index: 1049;
-    position: absolute;
-    right: auto;
-    
- 
+  align-items: center;
+  background-color: transparent !important;
+  border-color: #ccc;
+  border-radius: 6px !important;
+  color: #555 !important;
+  display: flex;
+  font-size: 15px !important;
+  height: 59px !important;
+  margin-top: 4px !important;
+  width: 100% !important;
+  z-index: 1049;
+  position: absolute;
+  right: auto;
 }
 
 .dropdownfield label {
@@ -377,15 +357,12 @@ button.ms-Button.ms-Button--default.cancel-formbtn.root-147 {
   height: auto;
 }
 
-
 @media screen and (max-width: 510px) {
-
-
-  .canvasar{
-    height: 2300px
+  .canvasar {
+    height: 2300px;
   }
-  .canvas{
-height: 2580px;
+  .canvas {
+    height: 2580px;
   }
   .maincontainer {
     display: block;
@@ -397,36 +374,35 @@ height: 2580px;
     position: absolute;
     z-index: 10;
     height: auto;
-}
+  }
 
-.maincontainerar {
-  display: block;
-  width: 82vw;
-  margin: 0px;
-  top: 35% !important;
-  transform: translate(-50%, -51%) !important;
-  left: 50%;
-  position: absolute;
-  z-index: 10;
-  height: auto;
-}
-.fieldContainer {
-  display: grid;
-  grid-template-columns: repeat(1, 1fr) !important;
-  column-gap: 20px;
-}
-.testelement {
-  height: 1700px;
- }
+  .maincontainerar {
+    display: block;
+    width: 82vw;
+    margin: 0px;
+    top: 35% !important;
+    transform: translate(-50%, -51%) !important;
+    left: 50%;
+    position: absolute;
+    z-index: 10;
+    height: auto;
+  }
+  .fieldContainer {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr) !important;
+    column-gap: 20px;
+  }
+  .testelement {
+    height: 1700px;
+  }
 
-
- .SpanText {
-  font-weight: 600 !important;
-  margin-top: 20% !important;
+  .SpanText {
+    font-weight: 600 !important;
+    margin-top: 20% !important;
+  }
 }
-
-}
-.attachmentclass input#file-upload-button{ /*for the upload area*/
+.attachmentclass input#file-upload-button {
+  /*for the upload area*/
   height: 157px;
   width: 100%;
   border: 1px dotted #ccc;
@@ -521,11 +497,11 @@ height: 2580px;
 }
 
 .attachment-placeholder {
-  color: #333; 
-  font-size: 16px; 
-  position: relative; 
-  display: flex !important; 
-  align-items: center; 
+  color: #333;
+  font-size: 16px;
+  position: relative;
+  display: flex !important;
+  align-items: center;
   flex-direction: column !important;
   z-index: 1;
 }
@@ -542,7 +518,6 @@ height: 2580px;
   color: gray !important;
 }
 
-
 .attachment-placeholder input[type="file"] {
   position: absolute;
   top: 0;
@@ -551,21 +526,21 @@ height: 2580px;
   width: 100%;
   height: 100%;
   z-index: 2;
-  cursor: pointer; 
+  cursor: pointer;
 }
 
 .colorRed {
-  color: darkred !important
+  color: darkred !important;
 }
 .colorRed-imp {
-  color: darkred !important
+  color: darkred !important;
 }
 .colorRed-dropdown {
   color: darkred !important;
   margin-top: 24px;
   margin-left: 2px;
 }
-.attachment-container span{
+.attachment-container span {
   display: block !important;
   font-weight: 500 !important;
   color: #555 !important;
@@ -573,9 +548,7 @@ height: 2580px;
 }
 .ms-TextField label.ms-Label {
   color: #555 !important; /* Sets label color */
-
 }
-
 
 .form-drop-text label {
   display: block !important;
@@ -604,10 +577,9 @@ height: 2580px;
   box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
 }
 
-
 .progressbar {
   height: 100%;
-  width: 100%; 
+  width: 100%;
   background-color: #4caf50;
   border-radius: 10px 0 0 10px;
   transition: width 0.5s ease;
@@ -634,7 +606,6 @@ height: 2580px;
   align-items: center;
   gap: 50px;
   justify-content: center;
-  
 }
 
 @media screen and (max-width: 667px) {
@@ -653,8 +624,8 @@ height: 2580px;
 
 @media screen and (max-width: 770px) {
   .span {
-      font-size: 15px;
-      margin-top: 20% !important;
+    font-size: 15px;
+    margin-top: 20% !important;
   }
 }
 .form-text .ms-TextField-fieldGroup::after {
@@ -720,7 +691,7 @@ height: 2580px;
 .ms-Dropdown-items {
   border: 1px solid #ccc !important;
   border-radius: 6px !important;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
   max-height: 300px !important;
   overflow-y: auto !important;
 }
@@ -732,7 +703,7 @@ height: 2580px;
 
 /* Hover state for items */
 .ms-Dropdown-item:hover {
-  background-color:rgb(234, 234, 234) !important;
+  background-color: rgb(234, 234, 234) !important;
 }
 
 /* Remove any conflicting transforms or overflow */
@@ -740,7 +711,6 @@ height: 2580px;
   transform: none !important;
   overflow: visible !important;
 }
-
 
 /* Submit button hover */
 .buttonContainer .submit-formbtn:hover {
@@ -757,51 +727,57 @@ height: 2580px;
 }
 
 /***************People picker************************/
-.people-picker-wrapper.error-border .ms-PeoplePicker {
-  border: 1px solid red;
-  border-radius: 6px !important;
-}
-.people-picker-wrapper.error-border i {
+
+/* .people-picker-wrapper.error-border i {
     display:none !important;
-}
+} */
 .people-picker-wrapper.error-border span {
-     color: #555 !important;
-      font-size: 12px;
-    font-weight: 500 !important;
+  color: #555 !important;
+  font-size: 12px;
+  font-weight: 500 !important;
 }
 .people-picker-wrapper {
-    margin-top: 32px;
+  margin-top: 32px;
 }
- 
-.ms-BasePicker-text{
-     border-radius:6px;    
-      border: 1px solid #ccc!important;
-       height: 60px!important;
-}
-.people-picker-wrapper input{
-    height: 60px!important;
-    border-radius:15px;    
-    background-color: transparent!important;
-    /* border: 1px solid #ccc!important;
+
+.people-picker-wrapper input {
+  height: 60px !important;
+  border-radius: 15px;
+  background-color: transparent !important;
+  /* border: 1px solid #ccc!important;
     border-radius: 6px!important; */
-    color: #555!important;
-    font-size: 15px!important;
+  color: #555 !important;
+  font-size: 15px !important;
 }
+.ms-BasePicker-text {
+  border: none !important;
+  height: 60px !important;
+}
+.people-picker-wrapper .ms-PeoplePicker {
+  border: 1px solid #ccc;
+  border-radius: 6px !important;
+}
+.people-picker-wrapper.error-border .ms-PeoplePicker {
+  border: 1px solid red !important;
+  border-radius: 6px !important;
+}
+
+.ms-BasePicker-text::after {
+  border: none !important;
+}
+
 /******************End*************************/
-.description_div{
+.description_div {
   margin-top: 15px;
   margin-bottom: 15px;
 }
-.exteno{
+.exteno {
   margin-top: -4px;
 }
 
-
-
-
 .ms-DatePicker .ms-TextField-field {
-   border-radius:6px !important;
-  padding-left:5px;
+  border-radius: 6px !important;
+  padding-left: 5px;
 }
 .has-error div:nth-child(2) {
   border: 1px solid red !important;

@@ -1,5 +1,5 @@
 import * as React from "react";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import {
   TextField,
   PrimaryButton,
@@ -188,7 +188,7 @@ const HardwareRequestUIForm: React.FC<IHardwareRequestUIFormProps> = (
     setErrors(newErrors);
 
     if (Object.keys(newErrors).length > 0) {
-      props.onErrorRequiredFields();
+      // props.onErrorRequiredFields();
       return false;
     }
     return true;
@@ -218,11 +218,15 @@ const HardwareRequestUIForm: React.FC<IHardwareRequestUIFormProps> = (
     if (selectedUserProfiles.length > 0) {
       const emails = selectedUserProfiles[0].id.split("|")[2];
       const text = selectedUserProfiles[0].text;
-
+      const updatedErrors = { ...errors };
+      if (text.trim()) {
+        delete updatedErrors.requestedFor;
+      }
       handleInputChange("requestedFor", text);
       handleInputChange("requestedFor_Email", emails);
       _getUserRecId(emails, "requestedFor_key");
       console.log("Selected Items:", selectedUserProfiles);
+      setErrors(updatedErrors);
     } else {
       handleInputChange("requestedFor", "");
       handleInputChange("requestedFor_key", "");
@@ -232,16 +236,13 @@ const HardwareRequestUIForm: React.FC<IHardwareRequestUIFormProps> = (
   const _getUserRecId = async (email, columnkey) => {
     try {
       console.log("_getUserRecId function is called");
-      const response = await fetch(
-       props.UserRecIdApilink,
-        {
-          method: "GET",
-          headers: {
-            "Ocp-Apim-Subscription-Key": props.OcpApimKey,
-            Email: email,
-          },
-        }
-      );
+      const response = await fetch(props.UserRecIdApilink, {
+        method: "GET",
+        headers: {
+          "Ocp-Apim-Subscription-Key": props.OcpApimKey,
+          Email: email,
+        },
+      });
       if (response.ok) {
         const rawResponse = await response.text();
         const jsonStart = rawResponse.indexOf("{");
@@ -312,6 +313,19 @@ const HardwareRequestUIForm: React.FC<IHardwareRequestUIFormProps> = (
     forceUpdate();
   };
   const forceUpdate = () => setForceUpdater((prev) => prev + 1);
+
+  useEffect(() => {
+    try {
+      setTimeout(() => {
+        const titleDiv = document.querySelector(".ms-Suggestions-title");
+        if (titleDiv && isAr) {
+          titleDiv.textContent = "اسماء مقترحه"; // Arabic for "Suggested People"
+        }else{
+           titleDiv.textContent = "اسماء مقترحه"; // "Suggested People"; 
+        }
+      }, 1000);
+    } catch (error) {}
+  }, [props]);
   return (
     <div className={!isAr ? "canvas" : "canvasar"}>
       <div className="maincontainer">
@@ -365,6 +379,7 @@ const HardwareRequestUIForm: React.FC<IHardwareRequestUIFormProps> = (
                     onChange={_getPeoplePickerItems}
                     principalTypes={[PrincipalType.User]}
                     resolveDelay={1000}
+                    
                   />
                 </div>
                 <TextField
@@ -400,14 +415,15 @@ const HardwareRequestUIForm: React.FC<IHardwareRequestUIFormProps> = (
                 />
                 {/* {errors.hardwareType && <div style={{ color: "red" }}>{errors.hardwareType}</div>}*/}
 
-                {formData.hardwareType === "IP Phone" && (
+                {formData.hardwareType_key ===
+                  "CDF1CF482DA14CC4910C91E6F04E390B" && (
                   <>
                     <div style={{ marginBottom: "55px" }}>
                       <Dropdown
                         label={
                           !isAr ? "Required Features *" : "الميزات المطلوبة *"
                         }
-                        selectedKey={formData.requiredFeatures}
+                        selectedKey={formData.requiredFeatures_key}
                         onChange={(_, option) =>
                           updateFormDropData(
                             option,
@@ -523,8 +539,8 @@ const HardwareRequestUIForm: React.FC<IHardwareRequestUIFormProps> = (
                     }}
                   >
                     {isAr
-                      ? "أي مستندات أو صور تساعد في إثبات القضية:"
-                      : "Any documents or pictures (optional):"}
+                      ?  "مستندات او صور موضحه اختياري"
+                      : "Any documents or pictures (optional)"}
                   </label>
                 </div>
 
@@ -589,11 +605,11 @@ const HardwareRequestUIForm: React.FC<IHardwareRequestUIFormProps> = (
                     handleSubmit();
                   }}
                   styles={{ root: { fontSize: "20px" } }}
-                  text={!isAr ? "Submit" : "يُقدِّم"}
+                  text={!isAr ? "Submit" : "تقديم"}
                   className="submit-formbtn"
                 />
                 <DefaultButton
-                  text={!isAr ? "Cancel" : "يلغي"}
+                  text={isAr ? "مسح" : "Clear"}
                   className="cancel-formbtn"
                   onClick={() => {
                     setFormData({
@@ -601,7 +617,7 @@ const HardwareRequestUIForm: React.FC<IHardwareRequestUIFormProps> = (
                       requestedFor: "",
                       requestedFor_Email: "",
                       requestedFor_key: "",
-                      serviceName: "",
+                      serviceName: isAr ? "خدمات الأجهزة" : "Hardware Services",
                       hardwareType: "",
                       hardwareType_key: "",
                       requiredFeatures: "",
@@ -625,7 +641,7 @@ const HardwareRequestUIForm: React.FC<IHardwareRequestUIFormProps> = (
           </div>
         </div>
       </div>
-      <div className="testelement"></div>
+      {/* <div className="testelement"></div>*/}
     </div>
   );
 };

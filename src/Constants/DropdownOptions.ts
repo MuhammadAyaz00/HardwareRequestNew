@@ -22,7 +22,7 @@ export const HardWareTypeOptions = [
     { key: "C5EB2849DB1342A595B95ED3A290A964", text: isAr ? "قرص" : "Tablet" },
     {
         key: "19670C42ED0C4754A1C2F0931DBD2742",
-        text: isAr ? "محطة قفص الاتهام" : "Dock Station",
+        text: isAr ? "محطه تركيب": "Dock Station",
     },
     { key: "CDF1CF482DA14CC4910C91E6F04E390B", text: isAr ? "هاتف آي بي" : "IP Phone" },
     { key: "B29E3B123DE24D8B83574262D38094EB", text: isAr ? "شاحن" : "Charger" },
@@ -32,7 +32,7 @@ export const HardWareTypeOptions = [
         key: "5D8C83E8F6B648C1AEB45564F1C923F5",
         text: isAr ? "استبدال الأجهزة" : "Hardware Replacement",
     },
-    { key: "AB40269968AD43748674DBE9C766A376", text: isAr ? "آحرون" : "Others" },
+    { key: "AB40269968AD43748674DBE9C766A376", text: isAr ? "آخرون" : "Others" },
 ];
 
 export const requiredFeaturesOptions = [
