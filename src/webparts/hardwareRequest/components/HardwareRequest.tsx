@@ -228,7 +228,27 @@ const HardwareRequest: React.FC<IHardwareRequestProps> = (props) => {
         console.log("requestRecId submitted Hardware Request:", requestRecId);
         console.log("strRequestNum submitted Hardware Request:", strRequestNum);
 
-        saveRequestAttachment(requestRecId, strRequestNum, formData);
+       
+
+         let flag = true;
+        if (formData.files.length > 0) {
+          flag = false;
+          await saveRequestAttachment(requestRecId, strRequestNum, formData);
+        }
+
+        if (flag) {
+          setModalHeading("Success");
+          setModalMessage(`Your Request has been submitted successfully. ID:${strRequestNum}`);
+          setAlertsection("Accepted");
+          setIconLoad("SkypeCircleCheck");
+          handleShowModal();
+
+          if (props.isredirect) {
+            setTimeout(() => {
+              window.location.reload();
+            }, 2000);
+          }
+        }
       }
       if (!response.ok) {
         const errorText = await response.text();
@@ -256,7 +276,7 @@ const HardwareRequest: React.FC<IHardwareRequestProps> = (props) => {
   };
   const saveRequestAttachment = async (
     recid: string,
-    requestnum: string,
+    strRequestNum: string,
     formData: any
   ) => {
     try {
@@ -277,7 +297,7 @@ const HardwareRequest: React.FC<IHardwareRequestProps> = (props) => {
       );
       if (response.ok) {
          setModalHeading("Success");
-      setModalMessage("Your Hardware Request has been submitted successfully.");
+      setModalMessage(`Your Request has been submitted successfully. ID:${strRequestNum}`);
       setAlertsection("Accepted");
       setIconLoad("SkypeCircleCheck");
       handleShowModal();

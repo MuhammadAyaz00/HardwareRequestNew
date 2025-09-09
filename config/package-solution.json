@@ -3,7 +3,7 @@
   "solution": {
     "name": "hardware-request-client-side-solution",
     "id": "33dcea75-fe6c-408e-87ce-7327c80cc530",
-    "version": "1.0.0.1",
+    "version": "1.0.0.2",
     "includeClientSideAssets": true,
     "skipFeatureDeployment": true,
     "isDomainIsolated": false,

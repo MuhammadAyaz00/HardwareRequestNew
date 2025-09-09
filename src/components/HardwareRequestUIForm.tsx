@@ -62,7 +62,7 @@ const HardwareRequestUIForm: React.FC<IHardwareRequestUIFormProps> = (
     officeLocation: null,
     contactNumber: "",
     description: "",
-    files: null,
+    files: [],
   });
   const [, setForceUpdater] = useState(0);
   const [progress, setProgress] = useState(0);
@@ -539,7 +539,7 @@ const HardwareRequestUIForm: React.FC<IHardwareRequestUIFormProps> = (
                     }}
                   >
                     {isAr
-                      ?  "مستندات او صور موضحه اختياري"
+                      ?  "مستندات او صور موضحه (اختياري)"
                       : "Any documents or pictures (optional)"}
                   </label>
                 </div>
@@ -627,7 +627,7 @@ const HardwareRequestUIForm: React.FC<IHardwareRequestUIFormProps> = (
                       officeLocation: null,
                       contactNumber: "",
                       description: "",
-                      files: null,
+                      files: [],
                     });
                     setShowErrorUpload("");
                     setErrors({});
