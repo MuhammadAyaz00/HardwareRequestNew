@@ -8,6 +8,7 @@ interface IAlertModal {
     style: string;
     section: string;
     icon: string;
+    isAr: any;
 }
 declare const AlertModal: React.FC<IAlertModal>;
 export default AlertModal;

@@ -13,7 +13,9 @@ import "@pnp/sp/items";
 import DynamicUIForm from "../../../components/HardwareRequestUIForm";
 import AlertModal from "../../../components/alertModal/AlertModal";
 import { Web } from "@pnp/sp/webs";
-
+const isAr =
+  window.location.pathname.includes("/ar/") ||
+  window.location.search.includes("lang=ar");
 interface IUserProfile {
   displayName: string;
   jobTitle: string;
@@ -67,6 +69,7 @@ const HardwareRequest: React.FC<IHardwareRequestProps> = (props) => {
   const handleShowModal = () => setShowModal(true);
   const handleCloseModal = (section: string) => {
     setShowModal(false);
+     window.location.reload();
   };
   console.log("props", props);
   useEffect(() => {
@@ -237,17 +240,21 @@ const HardwareRequest: React.FC<IHardwareRequestProps> = (props) => {
         }
 
         if (flag) {
-          setModalHeading("Success");
-          setModalMessage(`Your Request has been submitted successfully. ID:${strRequestNum}`);
+         setModalHeading(isAr ? "تمت العمليه بنجاح" : "Success");
+          setModalMessage(
+            isAr
+              ? `تم تقديم طلبك بنجاح. رقم التعريف:${strRequestNum}`
+              : `Your Request has been submitted successfully. ID:${strRequestNum}`
+          );
           setAlertsection("Accepted");
           setIconLoad("SkypeCircleCheck");
           handleShowModal();
 
-          if (props.isredirect) {
-            setTimeout(() => {
-              window.location.reload();
-            }, 2000);
-          }
+          // if (props.isredirect) {
+          //   setTimeout(() => {
+          //     window.location.reload();
+          //   }, 2000);
+          // }
         }
       }
       if (!response.ok) {
@@ -276,7 +283,7 @@ const HardwareRequest: React.FC<IHardwareRequestProps> = (props) => {
   };
   const saveRequestAttachment = async (
     recid: string,
-    strRequestNum: string,
+    requestnum: string,
     formData: any
   ) => {
     try {
@@ -296,16 +303,20 @@ const HardwareRequest: React.FC<IHardwareRequestProps> = (props) => {
         }
       );
       if (response.ok) {
-         setModalHeading("Success");
-      setModalMessage(`Your Request has been submitted successfully. ID:${strRequestNum}`);
+       setModalHeading(isAr ? "تمت العمليه بنجاح" : "Success");
+        setModalMessage(
+          isAr
+            ? `تم تقديم طلبك بنجاح. رقم التعريف:${requestnum}`
+            : `Your Request has been submitted successfully. ID:${requestnum}`
+        );
       setAlertsection("Accepted");
       setIconLoad("SkypeCircleCheck");
       handleShowModal();
-      if (props.isredirect) {
-        setTimeout(() => {
-          window.location.reload();
-        }, 2000);
-      }
+      // if (props.isredirect) {
+      //   setTimeout(() => {
+      //     window.location.reload();
+      //   }, 2000);
+      // }
       }
       if (!response.ok) {
         const errorText = await response.text();
@@ -347,6 +358,7 @@ const HardwareRequest: React.FC<IHardwareRequestProps> = (props) => {
         style={""}
         section={alertsection}
         icon={iconLoad}
+         isAr={isAr}
       />
     </>
   );

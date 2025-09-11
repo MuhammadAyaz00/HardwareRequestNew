@@ -15,6 +15,7 @@ interface IAlertModal {
   style: string;
   section: string;
   icon: string;
+   isAr:any;
 }
 const iconClass = mergeStyles({
   fontSize: 80,
@@ -65,7 +66,7 @@ const AlertModal: React.FC<IAlertModal> = (props) => {
         </Row>
         <Row className="buttonsbox rowpadding">
           <DefaultButton
-            text="Close"
+            text= {props.isAr ?"اغلاق":"Close"}
             onClick={() => {
               props.handleCloseModal(props.section);
             }}
