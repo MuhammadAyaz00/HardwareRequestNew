@@ -33,7 +33,17 @@
         "isredirect": true,
         "attachmentApilink": "https://mcitstgapim.mcit.gov.qa/ivantitestattachment/newattachment",
         "UserRecIdApilink": "https://mcitstgapim.mcit.gov.qa/ITSM/employeeByEmail",
-        "Category": "Hardware"
+        "Category": "Hardware",
+        "requestedBy": "par-7F46ED42E3134572AD551D50350C8392",
+        "requestedFor": "par-EF455B0B8CFD4659B7A26B30E4BA88E5",
+        "requestedFor_key": "par-EF455B0B8CFD4659B7A26B30E4BA88E5-recId",
+        "hardwareType": "par-C7FC01BD40764944A7FBB9E327DD04FE",
+        "hardwareType_key": "par-C7FC01BD40764944A7FBB9E327DD04FE-recId",
+        "requiredFeatures": "par-932FC88B0818428EBD01A830F6A58216",
+        "requiredFeatures_key": "par-932FC88B0818428EBD01A830F6A58216-recId",
+        "officeLocation": "par-6E7163AF64344069AEE10202301D7AAE",
+        "contactNumber": "par-103F256CB81E43D1978232ABB50FE622",
+        "description": "par-CCBC0EEFE24F4EF28388DDE3E96F3A25"
       }
     }
   ],
@@ -45,7 +55,7 @@
     "scriptResources": {
       "hardware-request-web-part": {
         "type": "path",
-        "path": "hardware-request-web-part_03e503439b8bc608565b.js"
+        "path": "hardware-request-web-part_92653c87d0a165fe6c9f.js"
       },
       "react": {
         "type": "component",

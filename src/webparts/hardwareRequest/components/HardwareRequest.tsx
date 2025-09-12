@@ -69,7 +69,7 @@ const HardwareRequest: React.FC<IHardwareRequestProps> = (props) => {
   const handleShowModal = () => setShowModal(true);
   const handleCloseModal = (section: string) => {
     setShowModal(false);
-     window.location.reload();
+    window.location.reload();
   };
   console.log("props", props);
   useEffect(() => {
@@ -161,48 +161,61 @@ const HardwareRequest: React.FC<IHardwareRequestProps> = (props) => {
   //     handleShowModal();
   //   }
   // };
-   
+
   const saveHardwareRequest = async (formData: IHardwareRequestFormData) => {
     try {
-      console.log("Hardware formData",formData);
-      
+      console.log("Hardware formData", formData);
+      console.log("Hardware props", props);
+
       const payload = {
         attachmentsToDelete: [],
         attachmentsToUpload: [],
         parameters: {
-          "par-7F46ED42E3134572AD551D50350C8392": formData.requestedBy,
-          "par-EF455B0B8CFD4659B7A26B30E4BA88E5":formData.requestedFor,
-          "par-EF455B0B8CFD4659B7A26B30E4BA88E5-recId":formData.requestedFor_key,
-          "par-C7FC01BD40764944A7FBB9E327DD04FE": formData.hardwareType,
-          "par-C7FC01BD40764944A7FBB9E327DD04FE-recId":
-            formData.hardwareType_key,
-          "par-932FC88B0818428EBD01A830F6A58216": formData.requiredFeatures,
-          "par-932FC88B0818428EBD01A830F6A58216-recId":
-            formData.requiredFeatures_key,
-          "par-6E7163AF64344069AEE10202301D7AAE": formData.officeLocation,
-          "par-103F256CB81E43D1978232ABB50FE622": formData.contactNumber,
-          "par-CCBC0EEFE24F4EF28388DDE3E96F3A25": formData.description,
+          // "par-7F46ED42E3134572AD551D50350C8392": formData.requestedBy,
+          // "par-EF455B0B8CFD4659B7A26B30E4BA88E5": formData.requestedFor,
+          // "par-EF455B0B8CFD4659B7A26B30E4BA88E5-recId":
+          //   formData.requestedFor_key,
+          // "par-C7FC01BD40764944A7FBB9E327DD04FE": formData.hardwareType,
+          // "par-C7FC01BD40764944A7FBB9E327DD04FE-recId":
+          //   formData.hardwareType_key,
+          // "par-932FC88B0818428EBD01A830F6A58216": formData.requiredFeatures,
+          // "par-932FC88B0818428EBD01A830F6A58216-recId":
+          //   formData.requiredFeatures_key,
+          // "par-6E7163AF64344069AEE10202301D7AAE": formData.officeLocation,
+          // "par-103F256CB81E43D1978232ABB50FE622": formData.contactNumber,
+          // "par-CCBC0EEFE24F4EF28388DDE3E96F3A25": formData.description,
+
+          [props.requestedBy]: formData.requestedBy,
+          [props.requestedFor]: formData.requestedFor,
+          [props.requestedFor_key]: formData.requestedFor_key,
+          [props.hardwareType]: formData.hardwareType,
+          [props.hardwareType_key]: formData.hardwareType_key,
+          [props.requiredFeatures]: formData.requiredFeatures,
+          [props.requiredFeatures_key]: formData.requiredFeatures_key,
+          [props.officeLocation]: formData.officeLocation,
+          [props.contactNumber]: formData.contactNumber,
+          [props.description]: formData.description,
         },
         delayedFulfill: false,
         formName: "ServiceReq.ResponsiveAnalyst.DefaultLayout",
         saveReqState: false,
         serviceReqData: {
-          Subject: props.Subject,// "HardWare Service Testing",
+          Subject: props.Subject, // "HardWare Service Testing",
           Symptom: formData.description, // "It allows employees to make Mobile and International calls with standards features like Voicemail and Call Forwarding",
           Category: props.Category,
           CreatedBy: formData.requestedBy, //"Ashish",
         },
-        subscriptionId: props.subscriptionId// "C411CAC19FBD438088C1EBD80FA3CE4A",
+        subscriptionId: props.subscriptionId, // "C411CAC19FBD438088C1EBD80FA3CE4A",
       };
 
       const response = await fetch(
-       props.Apilink,// "https://mcitstgapim.mcit.gov.qa/ivantitest/new",
+        props.Apilink, // "https://mcitstgapim.mcit.gov.qa/ivantitest/new",
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "Ocp-Apim-Subscription-Key":props.OcpApimKey,
-            Email: formData.requestedFor_Email// "pmishra@mcit.gov.qa",
+            "Ocp-Apim-Subscription-Key": props.OcpApimKey,
+            Email: formData.requestedFor_Email, // "pmishra@mcit.gov.qa",
           },
           body: JSON.stringify(payload),
         }
@@ -231,16 +244,14 @@ const HardwareRequest: React.FC<IHardwareRequestProps> = (props) => {
         console.log("requestRecId submitted Hardware Request:", requestRecId);
         console.log("strRequestNum submitted Hardware Request:", strRequestNum);
 
-       
-
-         let flag = true;
+        let flag = true;
         if (formData.files.length > 0) {
           flag = false;
           await saveRequestAttachment(requestRecId, strRequestNum, formData);
         }
 
         if (flag) {
-         setModalHeading(isAr ? "تمت العمليه بنجاح" : "Success");
+          setModalHeading(isAr ? "تمت العمليه بنجاح" : "Success");
           setModalMessage(
             isAr
               ? `تم تقديم طلبك بنجاح. رقم التعريف:${strRequestNum}`
@@ -292,40 +303,36 @@ const HardwareRequest: React.FC<IHardwareRequestProps> = (props) => {
       ApiformData.append("ObjectID", recid);
       ApiformData.append("ObjectType", "ServiceReq#");
       ApiformData.append("File", formData.files[0].content);
-      const response = await fetch(
-        props.attachmentApilink,
-        {
-          method: "POST",
-          headers: {
-          "Ocp-Apim-Subscription-Key":props.OcpApimKey// "ba47658772b3473cbd9eb045e856e9fc",
-          },
-          body: ApiformData,
-        }
-      );
+      const response = await fetch(props.attachmentApilink, {
+        method: "POST",
+        headers: {
+          "Ocp-Apim-Subscription-Key": props.OcpApimKey, // "ba47658772b3473cbd9eb045e856e9fc",
+        },
+        body: ApiformData,
+      });
       if (response.ok) {
-       setModalHeading(isAr ? "تمت العمليه بنجاح" : "Success");
+        setModalHeading(isAr ? "تمت العمليه بنجاح" : "Success");
         setModalMessage(
           isAr
             ? `تم تقديم طلبك بنجاح. رقم التعريف:${requestnum}`
             : `Your Request has been submitted successfully. ID:${requestnum}`
         );
-      setAlertsection("Accepted");
-      setIconLoad("SkypeCircleCheck");
-      handleShowModal();
-      // if (props.isredirect) {
-      //   setTimeout(() => {
-      //     window.location.reload();
-      //   }, 2000);
-      // }
+        setAlertsection("Accepted");
+        setIconLoad("SkypeCircleCheck");
+        handleShowModal();
+        // if (props.isredirect) {
+        //   setTimeout(() => {
+        //     window.location.reload();
+        //   }, 2000);
+        // }
       }
       if (!response.ok) {
         const errorText = await response.text();
         throw new Error(`Request failed: ${response.status} - ${errorText}`);
       }
     } catch (error: any) {
-
       console.error("Error submitting Attachment:", error);
-        setModalHeading("Error");
+      setModalHeading("Error");
       setModalMessage(error.message);
       setAlertsection("rejected");
       setIconLoad("ErrorBadge");
@@ -338,8 +345,8 @@ const HardwareRequest: React.FC<IHardwareRequestProps> = (props) => {
   return (
     <>
       <DynamicUIForm
-       OcpApimKey={props.OcpApimKey}
-       UserRecIdApilink={props.UserRecIdApilink}
+        OcpApimKey={props.OcpApimKey}
+        UserRecIdApilink={props.UserRecIdApilink}
         context={props.context}
         userprofileAD={userProfileAD}
         EmpId={userProfileAD?.employeeId || ""}
@@ -358,7 +365,7 @@ const HardwareRequest: React.FC<IHardwareRequestProps> = (props) => {
         style={""}
         section={alertsection}
         icon={iconLoad}
-         isAr={isAr}
+        isAr={isAr}
       />
     </>
   );

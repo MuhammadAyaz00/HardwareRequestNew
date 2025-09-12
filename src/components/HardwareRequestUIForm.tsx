@@ -317,17 +317,12 @@ const HardwareRequestUIForm: React.FC<IHardwareRequestUIFormProps> = (
   useEffect(() => {
     try {
       setTimeout(() => {
-        const titleDiv = document.querySelector(".ms-Suggestions-title");
-        if (titleDiv && isAr) {
-          titleDiv.textContent = "اسماء مقترحه"; // Arabic for "Suggested People"
-        }else{
-           titleDiv.textContent = "اسماء مقترحه"; // "Suggested People"; 
-        }
-      }, 1000);
+        window.dispatchEvent(new Event("resize"));
+      }, 1000); // Longer delay for external form libs
     } catch (error) {}
   }, [props]);
   return (
-    <div className={!isAr ? "canvas" : "canvasar"}>
+    <div>
       <div className="maincontainer">
         <div className="data-forms wrapper">
           <div className="maincontainerwidthwarper">
@@ -379,7 +374,6 @@ const HardwareRequestUIForm: React.FC<IHardwareRequestUIFormProps> = (
                     onChange={_getPeoplePickerItems}
                     principalTypes={[PrincipalType.User]}
                     resolveDelay={1000}
-                    
                   />
                 </div>
                 <TextField
@@ -539,7 +533,7 @@ const HardwareRequestUIForm: React.FC<IHardwareRequestUIFormProps> = (
                     }}
                   >
                     {isAr
-                      ?  "مستندات او صور موضحه (اختياري)"
+                      ? "مستندات او صور موضحه (اختياري)"
                       : "Any documents or pictures (optional)"}
                   </label>
                 </div>

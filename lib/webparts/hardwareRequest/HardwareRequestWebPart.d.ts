@@ -9,6 +9,16 @@ export interface IHardwareRequestWebPartProps {
     attachmentApilink: string;
     UserRecIdApilink: string;
     Category: string;
+    requestedBy: string;
+    requestedFor: string;
+    requestedFor_key: string;
+    hardwareType: string;
+    hardwareType_key: string;
+    requiredFeatures: string;
+    requiredFeatures_key: string;
+    officeLocation: string;
+    contactNumber: string;
+    description: string;
 }
 export default class HardwareRequestWebPart extends BaseClientSideWebPart<IHardwareRequestWebPartProps> {
     render(): void;
