@@ -343,8 +343,9 @@ const HardwareRequestUIForm: React.FC<IHardwareRequestUIFormProps> = (
             <div className="textContainer">
               <h2 className="form-heading">
                 {isAr
-                  ? "يرجى ملء النموذج أدناه"
-                  : "Please fill up the form below"}
+                  ? "يرجى تعبئة جميع الحقول المطلوبة لتسهيل اعتماد الطلب"
+                  : "Kindly complete the form below"}
+
               </h2>
 
               <div className="fieldContainer">
@@ -381,7 +382,7 @@ const HardwareRequestUIForm: React.FC<IHardwareRequestUIFormProps> = (
                     errors.serviceName ? "error-border" : ""
                   }`}
                   // style={{ display: "none" }}
-                  label={isAr ? "اسم الخدمة *" : "Service Name *"}
+                  label={isAr ? "اسم الخدمة *" : "Service Type *"}
                   value={formData.serviceName}
                   readOnly
                   //onChange={(e) => handleInputChange("serviceName", e.currentTarget.value)}
@@ -483,7 +484,7 @@ const HardwareRequestUIForm: React.FC<IHardwareRequestUIFormProps> = (
                 />
 
                 <TextField
-                  label={!isAr ? "Contact Number *" : "رقم الاتصال *"}
+                  label={isAr ? "رقم الهاتف *" : "Phone Number *"}
                   value={formData.contactNumber}
                   onChange={(ev, newValue) => {
                     const value = newValue;
@@ -500,7 +501,7 @@ const HardwareRequestUIForm: React.FC<IHardwareRequestUIFormProps> = (
               </div>
               <div className="description_div">
                 <TextField
-                  label={isAr ? "وصف *" : "Description *"}
+                   label={isAr ? "تفاصيل الطلب *" : "Request Details *"}
                   multiline
                   rows={4}
                   type="text-area"
@@ -546,8 +547,9 @@ const HardwareRequestUIForm: React.FC<IHardwareRequestUIFormProps> = (
                       alt="Attachment Icon"
                     />
                     {isAr
-                      ? "إرفاق الملف بتنسيق PNG أو JPG أو PDF (اختياري)"
-                      : "Attach file in PNG, JPG, or PDF format (optional)"}
+                        ? "إرفاق ملف بصيغة PDF أو JPG أو PNG (اختياري)"
+                        : "Please attach a file in PDF, JPG, or PNG format. (optional)"}
+
                     <input
                       type="file"
                       // ref={inputRef}

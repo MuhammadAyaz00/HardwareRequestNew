@@ -345,7 +345,7 @@ button.ms-Button.ms-Button--default.cancel-formbtn.root-147 {
   color: red;
   font-size: 10px;
 }
-/* .maincontainerar {
+.maincontainerar {
   display: block;
   width: 80vw;
   margin: 0px;
@@ -355,24 +355,23 @@ button.ms-Button.ms-Button--default.cancel-formbtn.root-147 {
   position: absolute;
   z-index: 10;
   height: auto;
-} */
+}
 
 @media screen and (max-width: 510px) {
   .canvasar {
-    height: auto;
+    height: 2300px;
   }
   .canvas {
-    height: auto;
+    height: 2580px;
   }
   .maincontainer {
     display: block;
     width: 82vw;
     margin: 0px;
     top: 35% !important;
-    transform:none;
-    /* transform:none; translate(-50%, -45%) !important; */
+    transform: translate(-50%, -45%) !important;
     left: 50%;
-    position:relative !important;
+    position: absolute;
     z-index: 10;
     height: auto;
   }
@@ -382,10 +381,9 @@ button.ms-Button.ms-Button--default.cancel-formbtn.root-147 {
     width: 82vw;
     margin: 0px;
     top: 35% !important;
-    transform:none;
-    /* transform:none; translate(-50%, -45%) !important; */
+    transform: translate(-50%, -51%) !important;
     left: 50%;
-    position: relative !important;
+    position: absolute;
     z-index: 10;
     height: auto;
   }
