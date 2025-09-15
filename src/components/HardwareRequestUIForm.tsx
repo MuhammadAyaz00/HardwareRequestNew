@@ -156,7 +156,7 @@ const HardwareRequestUIForm: React.FC<IHardwareRequestUIFormProps> = (
         : "Requested for is required";
     if (!formData.serviceName.trim())
       newErrors.serviceName = isAr
-        ? "اسم الخدمة مطلوب"
+        ? "نوع الخدمه مطلوب"
         : "service Name is required";
     if (!formData.hardwareType.trim())
       newErrors.hardwareType = isAr
@@ -182,7 +182,7 @@ const HardwareRequestUIForm: React.FC<IHardwareRequestUIFormProps> = (
         ? "رقم الاتصال مطلوب"
         : "Contact Number is required";
     if (!formData.description)
-      newErrors.description = isAr ? "الوصف مطلوب" : "Description is required";
+      newErrors.description = isAr ? "تفاصيل الطلب مطلوب" : "Description is required";
     // if (formData.files && formData.files.length > 10)
     //   newErrors.files = isAr ? "" : "";
     setErrors(newErrors);
@@ -382,7 +382,7 @@ const HardwareRequestUIForm: React.FC<IHardwareRequestUIFormProps> = (
                     errors.serviceName ? "error-border" : ""
                   }`}
                   // style={{ display: "none" }}
-                  label={isAr ? "اسم الخدمة *" : "Service Type *"}
+                  label={isAr ? "نوع الخدمه *" : "Service Type *"}
                   value={formData.serviceName}
                   readOnly
                   //onChange={(e) => handleInputChange("serviceName", e.currentTarget.value)}
@@ -473,7 +473,7 @@ const HardwareRequestUIForm: React.FC<IHardwareRequestUIFormProps> = (
                   </>
                 )}
                 <TextField
-                  label={!isAr ? "Office Location *" : "موقع المكتب *"}
+                  label={!isAr ? "Office Location *" : "الموقع المكتب *"}
                   value={formData.officeLocation}
                   onChange={(ev, newValue) =>
                     updateFormData(ev, newValue, "officeLocation")
