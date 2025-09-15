@@ -473,7 +473,7 @@ const HardwareRequestUIForm: React.FC<IHardwareRequestUIFormProps> = (
                   </>
                 )}
                 <TextField
-                  label={!isAr ? "Office Location *" : "الموقع المكتب *"}
+                   label={isAr ? "موقع المكتب *" : "Office Location *"}
                   value={formData.officeLocation}
                   onChange={(ev, newValue) =>
                     updateFormData(ev, newValue, "officeLocation")
