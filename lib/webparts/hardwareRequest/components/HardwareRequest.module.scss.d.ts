@@ -6,3 +6,4 @@ declare const styles: {
     links: string;
 };
 export default styles;
+//# sourceMappingURL=HardwareRequest.module.scss.d.ts.map

@@ -209,15 +209,13 @@ const HardwareRequest: React.FC<IHardwareRequestProps> = (props) => {
       };
 
       const response = await fetch(
-        "https://mcitprodapim.mcit.gov.qa/IvantiServiceRequest/new",
+        props.Apilink, // "https://mcitstgapim.mcit.gov.qa/ivantitest/new",
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "Email": formData.requestedFor_Email,
-            "Authorization": "api-key 21149AFFFF0046C0BCFEDAC94D46D452",
-            "accept": "application/json;odata=verbose",
-            "Ocp-Apim-Subscription-Key": "c8ea04397803497bbfb5d0e553d4f881"
+            "Ocp-Apim-Subscription-Key": props.OcpApimKey,
+            Email: formData.requestedFor_Email, // "pmishra@mcit.gov.qa",
           },
           body: JSON.stringify(payload),
         }
@@ -305,13 +303,10 @@ const HardwareRequest: React.FC<IHardwareRequestProps> = (props) => {
       ApiformData.append("ObjectID", recid);
       ApiformData.append("ObjectType", "ServiceReq#");
       ApiformData.append("File", formData.files[0].content);
-      const response = await fetch("https://mcitprodapim.mcit.gov.qa/IvantiAttachment/newattachment", {
+      const response = await fetch(props.attachmentApilink, {
         method: "POST",
         headers: {
-          "Email": formData.requestedFor_Email,
-          "Authorization": "api-key 21149AFFFF0046C0BCFEDAC94D46D452",
-          "accept": "application/json;odata=verbose",
-          "Ocp-Apim-Subscription-Key": "c8ea04397803497bbfb5d0e553d4f881"
+          "Ocp-Apim-Subscription-Key": props.OcpApimKey, // "ba47658772b3473cbd9eb045e856e9fc",
         },
         body: ApiformData,
       });

@@ -6,3 +6,4 @@ import "@pnp/sp/lists";
 import "@pnp/sp/items";
 declare const HardwareRequest: React.FC<IHardwareRequestProps>;
 export default HardwareRequest;
+//# sourceMappingURL=HardwareRequest.d.ts.map

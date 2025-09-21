@@ -210,9 +210,9 @@ const HardwareRequestUIForm: React.FC<IHardwareRequestUIFormProps> = (
     initials = "";
   }
   const peoplePickerContext: IPeoplePickerContext = {
-    absoluteUrl: (props.context as any).pageContext.web.absoluteUrl,
-    msGraphClientFactory: (props.context as any).msGraphClientFactory,
-    spHttpClient: (props.context as any).spHttpClient,
+    absoluteUrl: props.context.pageContext.web.absoluteUrl,
+    msGraphClientFactory: props.context.msGraphClientFactory as any,
+    spHttpClient: props.context.spHttpClient as any,
   };
   const _getPeoplePickerItems = async (selectedUserProfiles: any[]) => {
     if (selectedUserProfiles.length > 0) {
@@ -236,13 +236,11 @@ const HardwareRequestUIForm: React.FC<IHardwareRequestUIFormProps> = (
   const _getUserRecId = async (email, columnkey) => {
     try {
       console.log("_getUserRecId function is called");
-      const response = await fetch("https://mcitprodapim.mcit.gov.qa/ITSM/employeeByEmail", {
+      const response = await fetch(props.UserRecIdApilink, {
         method: "GET",
         headers: {
-          "Email": email,
-          "Authorization": "api-key 21149AFFFF0046C0BCFEDAC94D46D452",
-          "accept": "application/json;odata=verbose",
-          "Ocp-Apim-Subscription-Key": "c8ea04397803497bbfb5d0e553d4f881"
+          "Ocp-Apim-Subscription-Key": props.OcpApimKey,
+          Email: email,
         },
       });
       if (response.ok) {

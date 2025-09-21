@@ -44,3 +44,4 @@ export interface IHardwareRequestFormData {
     description: string;
     files: any;
 }
+//# sourceMappingURL=IHardwareRequestProps.d.ts.map
