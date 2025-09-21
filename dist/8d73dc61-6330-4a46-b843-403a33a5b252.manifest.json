@@ -36,7 +36,7 @@
     "scriptResources": {
       "hardware-request-web-part": {
         "type": "path",
-        "path": "hardware-request-web-part_d861b46ed2b54606390a.js"
+        "path": "hardware-request-web-part_1dca81ad133e425a0b36.js"
       },
       "react": {
         "type": "component",

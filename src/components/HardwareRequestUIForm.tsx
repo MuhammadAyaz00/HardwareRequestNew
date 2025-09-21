@@ -603,7 +603,7 @@ const HardwareRequestUIForm: React.FC<IHardwareRequestUIFormProps> = (
                     handleSubmit();
                   }}
                   styles={{ root: { fontSize: "20px" } }}
-                  text={!isAr ? "Submit" : "تقديم"}
+                  text={isAr ? "إرسال" : "Submit"}
                   className="submit-formbtn"
                 />
                 <DefaultButton
