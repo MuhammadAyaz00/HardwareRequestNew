@@ -9,7 +9,7 @@ export interface IHardwareRequestProps {
   UserRecIdApilink: string;
   Category: string;
 
-  
+  Authorization: string;
  requestedBy: string;
   requestedFor: string;
   requestedFor_key: string;

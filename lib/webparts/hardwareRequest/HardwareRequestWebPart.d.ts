@@ -2,6 +2,7 @@ import { type IPropertyPaneConfiguration } from '@microsoft/sp-property-pane';
 import { BaseClientSideWebPart } from '@microsoft/sp-webpart-base';
 export interface IHardwareRequestWebPartProps {
     Apilink: string;
+    Authorization: string;
     subscriptionId: string;
     OcpApimKey: string;
     Subject: string;

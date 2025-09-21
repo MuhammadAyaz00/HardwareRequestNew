@@ -216,6 +216,7 @@ const HardwareRequest: React.FC<IHardwareRequestProps> = (props) => {
             "Content-Type": "application/json",
             "Ocp-Apim-Subscription-Key": props.OcpApimKey,
             Email: formData.requestedFor_Email, // "pmishra@mcit.gov.qa",
+            Authorization: props.Authorization
           },
           body: JSON.stringify(payload),
         }
@@ -307,6 +308,7 @@ const HardwareRequest: React.FC<IHardwareRequestProps> = (props) => {
         method: "POST",
         headers: {
           "Ocp-Apim-Subscription-Key": props.OcpApimKey, // "ba47658772b3473cbd9eb045e856e9fc",
+           Authorization: props.Authorization
         },
         body: ApiformData,
       });
@@ -346,6 +348,7 @@ const HardwareRequest: React.FC<IHardwareRequestProps> = (props) => {
     <>
       <DynamicUIForm
         OcpApimKey={props.OcpApimKey}
+         Authorization= {props.Authorization}
         UserRecIdApilink={props.UserRecIdApilink}
         context={props.context}
         userprofileAD={userProfileAD}

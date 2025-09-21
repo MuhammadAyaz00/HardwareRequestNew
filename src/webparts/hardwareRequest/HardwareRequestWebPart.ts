@@ -14,6 +14,7 @@ import { IHardwareRequestProps } from './components/IHardwareRequestProps';
 
 export interface IHardwareRequestWebPartProps {
   Apilink: string;
+  Authorization: string;
   subscriptionId: string;
   OcpApimKey: string;
   Subject: string;
@@ -49,6 +50,7 @@ export default class HardwareRequestWebPart extends BaseClientSideWebPart<IHardw
         Apilink: this.properties.Apilink,
 
         subscriptionId: this.properties.subscriptionId,
+        Authorization: this.properties.Authorization,
         OcpApimKey: this.properties.OcpApimKey,
         Subject: this.properties.Subject,
         isredirect: this.properties.isredirect,
@@ -104,6 +106,10 @@ export default class HardwareRequestWebPart extends BaseClientSideWebPart<IHardw
                 PropertyPaneTextField('subscriptionId', {
                   label: "subscription Id",
                   value: this.properties.subscriptionId,
+                }),
+                  PropertyPaneTextField('Authorization', {
+                  label: "Authorization Id",
+                  value: this.properties.Authorization,
                 }),
                 PropertyPaneTextField('OcpApimKey', {
                   label: "Ocp-Apim-Subscription-Key",

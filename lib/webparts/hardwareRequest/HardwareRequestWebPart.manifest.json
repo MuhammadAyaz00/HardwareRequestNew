@@ -21,6 +21,7 @@
     "properties": {
       "Apilink":"https://mcitstgapim.mcit.gov.qa/ivantitest/new",
       "subscriptionId":"C411CAC19FBD438088C1EBD80FA3CE4A",
+      "Authorization":"api-key 21149AFFFF0046C0BCFEDAC94D46D452",
       "OcpApimKey":"ba47658772b3473cbd9eb045e856e9fc",
       "Subject":"HardWare Service Testing",
       "isredirect":true,

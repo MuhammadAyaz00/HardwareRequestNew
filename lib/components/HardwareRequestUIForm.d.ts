@@ -10,6 +10,7 @@ export interface IHardwareRequestUIFormProps {
     context: WebPartContext;
     userprofileAD: IUserProfile;
     OcpApimKey: string;
+    Authorization: string;
     UserRecIdApilink: string;
     EmpId: string;
     onErrorRequiredFields: () => void;

@@ -31,6 +31,7 @@ export interface IHardwareRequestUIFormProps {
   context: WebPartContext;
   userprofileAD: IUserProfile;
   OcpApimKey: string;
+  Authorization:string;
   UserRecIdApilink: string;
   EmpId: string;
   onErrorRequiredFields: () => void;
@@ -240,6 +241,7 @@ const HardwareRequestUIForm: React.FC<IHardwareRequestUIFormProps> = (
         method: "GET",
         headers: {
           "Ocp-Apim-Subscription-Key": props.OcpApimKey,
+           Authorization:props.Authorization,
           Email: email,
         },
       });
