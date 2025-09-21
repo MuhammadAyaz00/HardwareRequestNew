@@ -11,7 +11,7 @@ import { IReadonlyTheme } from '@microsoft/sp-component-base';
 import * as strings from 'HardwareRequestWebPartStrings';
 import HardwareRequest from './components/HardwareRequest';
 import { IHardwareRequestProps } from './components/IHardwareRequestProps';
-
+import { applyDefaults } from "../../utils/defaultHelper";
 export interface IHardwareRequestWebPartProps {
   Apilink: string;
   Authorization: string;
@@ -24,7 +24,7 @@ export interface IHardwareRequestWebPartProps {
   attachmentApilink: string;
   UserRecIdApilink: string;
   Category: string;
-
+  Test: string;
 
   requestedBy: string;
   requestedFor: string;
@@ -54,11 +54,10 @@ export default class HardwareRequestWebPart extends BaseClientSideWebPart<IHardw
         OcpApimKey: this.properties.OcpApimKey,
         Subject: this.properties.Subject,
         isredirect: this.properties.isredirect,
-
         attachmentApilink: this.properties.attachmentApilink,
         UserRecIdApilink: this.properties.UserRecIdApilink,
         Category: this.properties.Category,
-
+         // Form fields
         requestedBy: this.properties.requestedBy,
         requestedFor: this.properties.requestedFor,
         requestedFor_key: this.properties.requestedFor_key,
@@ -71,8 +70,32 @@ export default class HardwareRequestWebPart extends BaseClientSideWebPart<IHardw
         description: this.properties.description
       }
     );
-
     ReactDom.render(element, this.domElement);
+  }
+  protected async onInit(): Promise<void> {
+    applyDefaults(this.properties, {
+      Apilink: "https://mcitprodapim.mcit.gov.qa/IvantiServiceRequest/new",
+      attachmentApilink: "https://mcitprodapim.mcit.gov.qa/IvantiAttachment/newattachment",
+      UserRecIdApilink: "https://mcitprodapim.mcit.gov.qa/ITSM/employeeByEmail",
+      Category: "Hardware",
+      subscriptionId: "C411CAC19FBD438088C1EBD80FA3CE4A",
+      Authorization: "api-key 21149AFFFF0046C0BCFEDAC94D46D452",
+      OcpApimKey: "ba47658772b3473cbd9eb045e856e9fc",
+      Subject: "HardWare Service Testing",
+      isredirect: false,
+      // Form fields
+      requestedBy: "par-7F46ED42E3134572AD551D50350C8392",
+      requestedFor: "par-EF455B0B8CFD4659B7A26B30E4BA88E5",
+      requestedFor_key: "par-EF455B0B8CFD4659B7A26B30E4BA88E5-recId",
+      hardwareType: "par-C7FC01BD40764944A7FBB9E327DD04FE",
+      hardwareType_key: "par-C7FC01BD40764944A7FBB9E327DD04FE-recId",
+      requiredFeatures: "par-932FC88B0818428EBD01A830F6A58216",
+      requiredFeatures_key: "par-932FC88B0818428EBD01A830F6A58216-recId",
+      officeLocation: "par-6E7163AF64344069AEE10202301D7AAE",
+      contactNumber: "par-103F256CB81E43D1978232ABB50FE622",
+      description: "par-CCBC0EEFE24F4EF28388DDE3E96F3A25"
+    });
+    return super.onInit();
   }
 
 
@@ -107,7 +130,7 @@ export default class HardwareRequestWebPart extends BaseClientSideWebPart<IHardw
                   label: "subscription Id",
                   value: this.properties.subscriptionId,
                 }),
-                  PropertyPaneTextField('Authorization', {
+                PropertyPaneTextField('Authorization', {
                   label: "Authorization Id",
                   value: this.properties.Authorization,
                 }),

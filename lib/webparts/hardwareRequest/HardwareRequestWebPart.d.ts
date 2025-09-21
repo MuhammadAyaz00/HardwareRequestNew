@@ -10,6 +10,7 @@ export interface IHardwareRequestWebPartProps {
     attachmentApilink: string;
     UserRecIdApilink: string;
     Category: string;
+    Test: string;
     requestedBy: string;
     requestedFor: string;
     requestedFor_key: string;
@@ -23,6 +24,7 @@ export interface IHardwareRequestWebPartProps {
 }
 export default class HardwareRequestWebPart extends BaseClientSideWebPart<IHardwareRequestWebPartProps> {
     render(): void;
+    protected onInit(): Promise<void>;
     protected getPropertyPaneConfiguration(): IPropertyPaneConfiguration;
 }
 //# sourceMappingURL=HardwareRequestWebPart.d.ts.map
