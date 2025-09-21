@@ -24,4 +24,3 @@ export default class HardwareRequestWebPart extends BaseClientSideWebPart<IHardw
     render(): void;
     protected getPropertyPaneConfiguration(): IPropertyPaneConfiguration;
 }
-//# sourceMappingURL=HardwareRequestWebPart.d.ts.map

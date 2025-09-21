@@ -55,7 +55,7 @@
     "scriptResources": {
       "hardware-request-web-part": {
         "type": "path",
-        "path": "hardware-request-web-part_bcfe9d9cb8f70c012898.js"
+        "path": "hardware-request-web-part_6580f6c6ff2104004ec4.js"
       },
       "react": {
         "type": "component",
@@ -79,58 +79,59 @@
       },
       "HardwareRequestWebPartStrings": {
         "type": "path",
-        "path": "HardwareRequestWebPartStrings_en-us_eb42a517954fea904e022e89eb9f35e4.js"
+        "path": "HardwareRequestWebPartStrings_en-us_2851f8dbcb09aba9783c094a9b7e8754.js"
       },
       "ControlStrings": {
         "type": "localizedPath",
         "paths": {
-          "bg-BG": "ControlStrings_bg-bg_c842457ec58ee1603a25bb8151fe0c1c.js",
-          "ca-ES": "ControlStrings_ca-es_3898d94c370783c2bc65069f969e8f52.js",
-          "da-DK": "ControlStrings_da-dk_b42c01b08902cf7dfb053f7d887b8592.js",
-          "de-DE": "ControlStrings_de-de_e351ab3848d2dbdac42c5cd4d3868141.js",
-          "el-GR": "ControlStrings_el-gr_34b929b5ca3948c14ecd3118b3f3771f.js",
-          "en-US": "ControlStrings_en-us_0de0694b48a4ae3e5b412751531dd147.js",
-          "es-ES": "ControlStrings_es-es_73b458e569d9d2df2e0567e66eef0e1d.js",
-          "et-EE": "ControlStrings_et-ee_8be42ab278df48a02425154f9a70f835.js",
-          "eu-ES": "ControlStrings_eu-es_559bde71110134741cdc873266a7fdae.js",
-          "fi-FI": "ControlStrings_fi-fi_00d0dc0bf6abcc79b9e62e561acd87ea.js",
-          "fr-CA": "ControlStrings_fr-ca_5209ef2f3a01f76b904e78aa2e3687e7.js",
-          "fr-FR": "ControlStrings_fr-fr_98a882a993f5037199b71de26b14a563.js",
-          "it-IT": "ControlStrings_it-it_f02ad8fcc5d45e41e1c2ee7f943885d4.js",
-          "ja-JP": "ControlStrings_ja-jp_38f5d7d22c52a7dcf1311213625e2fc0.js",
-          "lt-LT": "ControlStrings_lt-lt_adf5995169e04b7cb7900d9f1664c6d5.js",
-          "lv-LV": "ControlStrings_lv-lv_fb09044ca46e9a93ea77b44766fa4173.js",
-          "nb-NO": "ControlStrings_nb-no_0b81cfbe553963573fcd626b4d63bf54.js",
-          "nl-NL": "ControlStrings_nl-nl_64120aac48a42064a23a8ca7a39ac1cb.js",
-          "pl-PL": "ControlStrings_pl-pl_091a094332bba5b6c4793968491c55c3.js",
-          "pt-BR": "ControlStrings_pt-br_261140ee889818c61c923e7023ce9215.js",
-          "pt-PT": "ControlStrings_pt-pt_9e28edd0d65502975967770559436591.js",
-          "ro-RO": "ControlStrings_ro-ro_e548856be74bbc8b73cb316480e161a6.js",
-          "ru-RU": "ControlStrings_ru-ru_c433a79cd42f63575b2a3f81f1a9b90b.js",
-          "sk-SK": "ControlStrings_sk-sk_8661fd4ee866044be951d1095ec949ae.js",
-          "sr-Latn-RS": "ControlStrings_sr-latn-rs_c46e790f4b625abde5708da44c07b024.js",
-          "sv-SE": "ControlStrings_sv-se_13a716319b5bc28454265822fcb05914.js",
-          "tr-TR": "ControlStrings_tr-tr_b61ebc3c11bb43e2019b5e57d3a76667.js",
-          "vi-VN": "ControlStrings_vi-vn_1de19b6292ab2cef6042eef3e4c05e6d.js",
-          "zh-CN": "ControlStrings_zh-cn_c0ea254484d7f5dfdc3ac774d29ccad1.js",
-          "zh-TW": "ControlStrings_zh-tw_a97f9933854718bb7384410f3503f681.js"
+          "bg-BG": "ControlStrings_bg-bg_ce20ffdefc715118181307145be0e4a6.js",
+          "ca-ES": "ControlStrings_ca-es_a875479ea9d51a31e68928da673c1503.js",
+          "cs-CZ": "ControlStrings_cs-cz_236f182587b96436720a6d94154e40a6.js",
+          "da-DK": "ControlStrings_da-dk_8562bb1e6c84a1ba960c9ecb10b7106d.js",
+          "de-DE": "ControlStrings_de-de_a20b3ff7bc7debcb4d53941da218f89c.js",
+          "el-GR": "ControlStrings_el-gr_dee5b80bc6e88cfe690d84819b47917c.js",
+          "en-US": "ControlStrings_en-us_fefb3c5313d24d844fc9daaa9a7007b3.js",
+          "es-ES": "ControlStrings_es-es_bc9578f16a74d8a0289168a059fefc8f.js",
+          "et-EE": "ControlStrings_et-ee_a0debbedf2f0f080c04f598c6be6e5e8.js",
+          "eu-ES": "ControlStrings_eu-es_b31250f3f4a0312d0a1c715dbf782b51.js",
+          "fi-FI": "ControlStrings_fi-fi_d1710d2f463fa36c1fdd22b8273898a5.js",
+          "fr-CA": "ControlStrings_fr-ca_e9fda88151d1120dffc7bd9f0a162428.js",
+          "fr-FR": "ControlStrings_fr-fr_66b79baeb186b84521078c58eabb3332.js",
+          "it-IT": "ControlStrings_it-it_c91af9dd81c0c58b21f0b735fa47a464.js",
+          "ja-JP": "ControlStrings_ja-jp_7377db3977c0431e614a839db3fce1f6.js",
+          "lt-LT": "ControlStrings_lt-lt_5bf36e06ca629ab6c6545cee9e6cd89b.js",
+          "lv-LV": "ControlStrings_lv-lv_88be87c111934c48c3303dbc87ad0a95.js",
+          "nb-NO": "ControlStrings_nb-no_1027755daf2a0d2db484d37f6bff341d.js",
+          "nl-NL": "ControlStrings_nl-nl_9d7abaf749d09ae1be7231044fd2d93c.js",
+          "pl-PL": "ControlStrings_pl-pl_4a89d8c7c8e912d3873875d9531aa369.js",
+          "pt-BR": "ControlStrings_pt-br_26eff7db3b183aa0ce4d56a0a05ee565.js",
+          "pt-PT": "ControlStrings_pt-pt_8a5de1773d2de9f9ee04610902a02c21.js",
+          "ro-RO": "ControlStrings_ro-ro_a6547d58dbdc45af8501926b79ee21cb.js",
+          "ru-RU": "ControlStrings_ru-ru_c695eb6904d8b25ad13a0f6cad875cc4.js",
+          "sk-SK": "ControlStrings_sk-sk_eed636ba883319cf3782b8e115840c15.js",
+          "sr-Latn-RS": "ControlStrings_sr-latn-rs_4f2d071453af9ffff61ddafb7cde0696.js",
+          "sv-SE": "ControlStrings_sv-se_9815c8468403877e7814204cd2aa4b6a.js",
+          "tr-TR": "ControlStrings_tr-tr_728e18c49bdbbf4b8edb56744fb55410.js",
+          "vi-VN": "ControlStrings_vi-vn_484a4164ebe349cd528efa9102884a73.js",
+          "zh-CN": "ControlStrings_zh-cn_7895993cf5e5d39d68fd41bf289b6abf.js",
+          "zh-TW": "ControlStrings_zh-tw_aa0921dfdc0a2c0e4627ae2295ef82e6.js"
         },
-        "defaultPath": "ControlStrings_en-us_0de0694b48a4ae3e5b412751531dd147.js"
+        "defaultPath": "ControlStrings_en-us_fefb3c5313d24d844fc9daaa9a7007b3.js"
       },
       "@microsoft/sp-core-library": {
         "type": "component",
         "id": "7263c7d0-1d6a-45ec-8d85-d4d1d234171b",
-        "version": "1.19.0"
+        "version": "1.21.1"
       },
       "@microsoft/sp-http": {
         "type": "component",
         "id": "c07208f0-ea3b-4c1a-9965-ac1b825211a6",
-        "version": "1.19.0"
+        "version": "1.21.1"
       },
       "@microsoft/sp-lodash-subset": {
         "type": "component",
         "id": "73e1dc6c-8441-42cc-ad47-4bd3659f8a3a",
-        "version": "1.19.0"
+        "version": "1.21.1"
       }
     }
   }

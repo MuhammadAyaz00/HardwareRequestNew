@@ -17,4 +17,3 @@ export interface IHardwareRequestUIFormProps {
 }
 declare const HardwareRequestUIForm: React.FC<IHardwareRequestUIFormProps>;
 export default HardwareRequestUIForm;
-//# sourceMappingURL=HardwareRequestUIForm.d.ts.map

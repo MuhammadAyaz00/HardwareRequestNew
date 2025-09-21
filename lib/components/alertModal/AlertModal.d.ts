@@ -12,4 +12,3 @@ interface IAlertModal {
 }
 declare const AlertModal: React.FC<IAlertModal>;
 export default AlertModal;
-//# sourceMappingURL=AlertModal.d.ts.map
